@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f4f1ec;
+  color: #26221c;
+}
+.topbar {
+  background: #b3541e;
+  color: #fff;
+  padding: 0.75rem 1rem;
+}
+.brand { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.4rem; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.nav a { color: #ffe3d0; text-decoration: none; font-size: 0.95rem; }
+.nav a:hover { text-decoration: underline; }
+.container { max-width: 720px; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.4rem; }
+.card {
+  background: #fff;
+  border: 1px solid #e2ddd4;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.form label { display: block; margin-bottom: 0.75rem; font-weight: 600; }
+.form input, .form select, .form textarea {
+  display: block; width: 100%; margin-top: 0.25rem;
+  padding: 0.6rem; border: 1px solid #cfc8bb; border-radius: 8px;
+  font-size: 1rem;
+}
+.form.inline { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; }
+.form.inline label { margin-bottom: 0; }
+.row { display: flex; gap: 0.75rem; }
+.row label { flex: 1; }
+.btn {
+  display: inline-block; border: none; border-radius: 8px;
+  background: #b3541e; color: #fff; padding: 0.7rem 1.1rem;
+  font-size: 1rem; cursor: pointer; text-decoration: none;
+}
+.btn.secondary { background: #6b6257; }
+.btn.danger { background: #a02c2c; }
+.btn.small { padding: 0.35rem 0.6rem; font-size: 0.85rem; }
+.table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 1rem; }
+.table th, .table td { border: 1px solid #e2ddd4; padding: 0.5rem; text-align: left; font-size: 0.92rem; }
+.table th { background: #efe9df; }
+.table tfoot td { background: #efe9df; }
+.flash { background: #fde8d7; border: 1px solid #e0b48a; border-radius: 8px; padding: 0.5rem 1rem; margin-bottom: 1rem; }
+.muted { color: #7a7267; font-size: 0.9rem; }
+.news h2 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+.actions form { display: inline-block; margin-right: 0.4rem; }
+.admin-nav { margin-bottom: 1rem; }
+.admin-nav a { color: #b3541e; }
+@media print {
+  .topbar, .no-print { display: none; }
+  body { background: #fff; }
+}

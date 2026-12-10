@@ -1,0 +1,13 @@
+services:
+  pointage:
+    build: .
+    container_name: pointage-platrerie
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # Base SQLite stockée directement sur le NAS : ./data/platrerie.db
+      - ./data:/app/data
+    environment:
+      # Définir une clé fixe pour conserver les sessions entre redémarrages
+      - SECRET_KEY=changez-cette-cle-longue-et-aleatoire

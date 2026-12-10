@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Saisie du jour{% endblock %}
+{% block content %}
+<h1>Saisie du pointage</h1>
+<p class="muted">Bonjour {{ user['name'] }} — le chantier proposé est le plus proche de votre position.</p>
+<div class="card">
+  <button type="button" class="btn secondary" id="geo-btn">📍 Me géolocaliser</button>
+  <p id="geo-status" class="muted"></p>
+</div>
+<form id="entry-form" class="card form">
+  <label>Date
+    <input type="date" name="date" id="date" value="{{ today }}" required>
+  </label>
+  <label>Chantier
+    <select name="chantier_id" id="chantier" required>
+      {% for c in chantiers %}
+      <option value="{{ c['id'] }}">{{ c['code'] }} — {{ c['name'] }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <div class="row">
+    <label>Début <input type="time" name="start" id="start" required></label>
+    <label>Fin <input type="time" name="end" id="end" required></label>
+  </div>
+  <label>Note (facultatif)
+    <input type="text" name="note" id="note" placeholder="Ex : cloisons salon">
+  </label>
+  <button type="submit" class="btn">Enregistrer</button>
+</form>
+<p id="entry-status"></p>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}"></script>{% endblock %}

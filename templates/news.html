@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Infos entreprise{% endblock %}
+{% block content %}
+<h1>Informations de l'entreprise</h1>
+{% for n in news %}
+<article class="card news">
+  <h2>{{ n['title'] }}</h2>
+  <p class="muted">{{ n['created_at'] }}</p>
+  <p>{{ n['body'] }}</p>
+</article>
+{% else %}
+<p class="muted">Aucune information pour le moment.</p>
+{% endfor %}
+{% endblock %}

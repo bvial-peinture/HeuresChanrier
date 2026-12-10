@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Mes heures{% endblock %}
+{% block content %}
+<h1>Mes heures</h1>
+<form class="card form inline" id="month-form">
+  <label>Mois
+    <input type="month" id="month" value="{{ month }}">
+  </label>
+  <button type="submit" class="btn secondary">Afficher</button>
+</form>
+<table class="table" id="hours-table">
+  <thead>
+    <tr><th>Date</th><th>Chantier</th><th>Début</th><th>Fin</th><th>Heures</th><th>Note</th></tr>
+  </thead>
+  <tbody></tbody>
+  <tfoot>
+    <tr><td colspan="4"><strong>Total</strong></td><td id="total"></td><td></td></tr>
+  </tfoot>
+</table>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}"></script>{% endblock %}

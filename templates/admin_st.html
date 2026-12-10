@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sous-traitants{% endblock %}
+{% block content %}
+<h1>Jours des sous-traitants par chantier</h1>
+<form method="get" class="card form inline">
+  <label>Mois (vide = tout) <input type="month" name="month" value="{{ month }}"></label>
+  <button type="submit" class="btn secondary">Filtrer</button>
+</form>
+<table class="table">
+  <thead><tr><th>Sous-traitant</th><th>Code chantier</th><th>Chantier</th><th>Jours</th><th>Heures</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r['user_name'] }}</td><td>{{ r['chantier_code'] }}</td>
+      <td>{{ r['chantier_name'] }}</td><td>{{ r['jours'] }}</td><td>{{ r['heures'] }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="muted">Aucune donnée.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p><a href="{{ url_for('admin') }}">← Retour</a></p>
+{% endblock %}
