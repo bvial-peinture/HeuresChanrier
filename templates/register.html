@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Inscription{% endblock %}
+{% block content %}
+<h1>Créer mon compte</h1>
+<form method="post" class="card form">
+  <label>Nom complet
+    <input type="text" name="name" required autocomplete="name">
+  </label>
+  <label>Email
+    <input type="email" name="email" required autocomplete="username">
+  </label>
+  <label>Mot de passe (6 caractères min.)
+    <input type="password" name="password" required minlength="6" autocomplete="new-password">
+  </label>
+  <label>Je suis
+    <select name="role">
+      <option value="employee">Salarié</option>
+      <option value="subcontractor">Sous-traitant</option>
+    </select>
+  </label>
+  <button type="submit" class="btn">Créer mon compte</button>
+</form>
+<p class="muted"><a href="{{ url_for('login') }}">Déjà un compte ? Se connecter</a></p>
+{% endblock %}

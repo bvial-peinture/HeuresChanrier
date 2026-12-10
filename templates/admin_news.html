@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Infos entreprise{% endblock %}
+{% block content %}
+<h1>Publier une information</h1>
+<form method="post" class="card form">
+  <label>Titre <input type="text" name="title" required></label>
+  <label>Message <textarea name="body" rows="4" required></textarea></label>
+  <button type="submit" class="btn">Publier</button>
+</form>
+<h2>Informations publiées</h2>
+{% for n in news %}
+<article class="card news">
+  <h2>{{ n['title'] }}</h2>
+  <p class="muted">{{ n['created_at'] }}</p>
+  <p>{{ n['body'] }}</p>
+  <form method="post" action="{{ url_for('admin_delete_news', nid=n['id']) }}" onsubmit="return confirm('Supprimer ?')">
+    <button class="btn small danger">Supprimer</button>
+  </form>
+</article>
+{% else %}
+<p class="muted">Aucune information.</p>
+{% endfor %}
+<p><a href="{{ url_for('admin') }}">← Retour</a></p>
+{% endblock %}

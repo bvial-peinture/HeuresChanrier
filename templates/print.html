@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Fiche mensuelle {{ month }}{% endblock %}
+{% block content %}
+<h1>Fiche mensuelle — {{ month }}</h1>
+{% for name, rows in by_user.items() %}
+<h2>{{ name }}</h2>
+<table class="table">
+  <thead><tr><th>Date</th><th>Chantier</th><th>Début</th><th>Fin</th><th>Heures</th><th>Note</th></tr></thead>
+  <tbody>
+    {% for e in rows %}
+    <tr><td>{{ e['date'] }}</td><td>{{ e['chantier_code'] }}</td><td>{{ e['start'] }}</td>
+        <td>{{ e['end'] }}</td><td>{{ e['hours'] }}</td><td>{{ e['note'] }}</td></tr>
+    {% endfor %}
+  </tbody>
+  <tfoot><tr><td colspan="4"><strong>Total {{ name }}</strong></td>
+    <td><strong>{{ rows | sum(attribute='hours') }}</strong></td><td></td></tr></tfoot>
+</table>
+{% else %}
+<p class="muted">Aucune saisie ce mois-ci.</p>
+{% endfor %}
+<button class="btn no-print" onclick="window.print()">Imprimer</button>
+{% endblock %}
